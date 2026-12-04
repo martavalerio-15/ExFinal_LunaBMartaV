@@ -1,107 +1,131 @@
-/*
- * Basic Arduino Template - Blink
- * ------------------------------
- * Blinks an LED connected to pin 13, once per second.
- *
- * Wiring: plug the LED straight into the top header of the UNO.
- *   - long leg  (+, anode)   -> pin 13
- *   - short leg (-, cathode) -> GND (right next to pin 13)
- *   (a 220 ohm resistor in series is the safer habit for LEDs)
- * The UNO's built-in "L" LED is also on pin 13, so it blinks too.
- *
- *              _____
- *             /     \
- *             | LED |
- *             |_____|
- *              |   |
- *          (-) |   | (+)
- *       short  |   |  long leg
- *   +----------|---|--------------------------------+
- *   |  AREF  GND  13   12   11   10    9    8      |
- *   |                                               |
- *   |  [USB]          ARDUINO UNO                   |
- *   |                                               |
- *   |  [PWR]                                        |
- *   +-----------------------------------------------+
- *
- * Every Arduino sketch has two required functions:
- *   setup() -> runs ONCE when the board powers on or is reset
- *   loop()  -> runs AGAIN AND AGAIN, forever, after setup() finishes
- *
- * In PlatformIO (unlike the Arduino IDE) we must include Arduino.h
- * ourselves. It gives us pinMode(), digitalWrite(), delay(), etc.
- */
+
 #include <Arduino.h>
 
-// ---------------------------------------------------------------------------
-// Global variables
-// Declared OUTSIDE any function, so setup(), loop() and any other
-// function can use them. Their values are kept between loop() runs.
-// ---------------------------------------------------------------------------
 
-// The pin our LED is connected to. "const" means it can never change.
-const int ledPin = 13;
 
-// An "int" stores a whole number (no decimals), e.g. -3, 0, 500.
-// Here it holds how long the LED stays on/off, in milliseconds.
-int blinkDelay = 500;
+const int buttons[4] = {2, 3, 4, 5};
+const int leds[4] = {6, 7, 8, 9};
 
-// A "bool" (boolean) stores only two values: true or false.
-// It remembers whether the LED should be on (true) or off (false).
-// We start with the LED off.
-bool ledIsOn = false;
+int sequence[100];
+int level = 1;
 
-// ---------------------------------------------------------------------------
-// A dummy function
-// Functions let us give a name to a block of code and reuse it.
-//   void          -> this function does not return any value
-//   sayHello      -> the function's name
-//   ()            -> it takes no inputs (parameters)
-// It isn't needed for blinking - it's here to show how functions work.
-// ---------------------------------------------------------------------------
-void sayHello()
-{
-  Serial.println("Hello from sayHello()!");
-}
+// Declaração das funções
+void startGame();
+void showSequence();
+int waitForButton();
+bool checkPlayer();
+void gameOver();
 
-// ---------------------------------------------------------------------------
-// setup(): runs once at the start
-// ---------------------------------------------------------------------------
-void setup()
-{
-  // Tell the board that ledPin is an OUTPUT (we send voltage out of it).
-  pinMode(ledPin, OUTPUT);
-
-  // Start serial communication at 9600 baud so we can print messages.
-  // Open the PlatformIO Serial Monitor to read them (speed must match:
-  // see monitor_speed in platformio.ini).
+void setup() {
   Serial.begin(9600);
 
-  // Call (use) our dummy function.
-  sayHello();
+  for (int i = 0; i < 4; i++) {
+    pinMode(buttons[i], INPUT_PULLUP);
+    pinMode(leds[i], OUTPUT);
+  }
+
+  randomSeed(analogRead(A0));
+
+  Serial.println("MEMO - JOGO INICIADO");
+  delay(1000);
 }
 
-// ---------------------------------------------------------------------------
-// loop(): runs forever
-// ---------------------------------------------------------------------------
-void loop()
-{
-  // Flip the boolean: "!" means NOT, so true becomes false and
-  // false becomes true. Each time loop() runs, the state swaps.
-  ledIsOn = !ledIsOn;
+void loop() {
+  startGame();
+}
 
-  // Use the boolean to decide what to do.
-  if (ledIsOn)
-  {
-    digitalWrite(ledPin, HIGH); // HIGH = 5V on the pin -> LED on
-    Serial.println("LED is ON");
+void startGame() {
+  level = 1;
+
+  while (level <= 100) {
+    sequence[level - 1] = random(0, 4);
+
+    Serial.print("LEVEL:");
+    Serial.println(level);
+
+    showSequence();
+
+    if (!checkPlayer()) {
+      gameOver();
+      return;
+    }
+
+    level++;
+    delay(700);
   }
-  else
-  {
-    digitalWrite(ledPin, LOW); // LOW = 0V on the pin -> LED off
-    Serial.println("LED is OFF");
+}
+
+void showSequence() {
+  for (int i = 0; i < level; i++) {
+    int led = sequence[i];
+
+    digitalWrite(leds[led], HIGH);
+    delay(400);
+
+    digitalWrite(leds[led], LOW);
+    delay(250);
+  }
+}
+
+int waitForButton() {
+  while (true) {
+    for (int i = 0; i < 4; i++) {
+      if (digitalRead(buttons[i]) == LOW) {
+        delay(30);
+
+        if (digitalRead(buttons[i]) == LOW) {
+          digitalWrite(leds[i], HIGH);
+
+          while (digitalRead(buttons[i]) == LOW) {
+            delay(5);
+          }
+
+          digitalWrite(leds[i], LOW);
+          return i;
+        }
+      }
+    }
+  }
+}
+
+bool checkPlayer() {
+  Serial.println("A tua vez!");
+
+  for (int i = 0; i < level; i++) {
+    int pressed = waitForButton();
+
+    if (pressed != sequence[i]) {
+      return false;
+    }
   }
 
-  // Wait blinkDelay milliseconds before loop() runs again.
-  delay(blinkDelay);
+  Serial.println("CORRETO!");
+
+  Serial.print("SCORE:");
+  Serial.println(level);
+
+  return true;
+}
+
+void gameOver() {
+  Serial.println("GAME_OVER");
+
+  for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 4; j++) {
+      digitalWrite(leds[j], HIGH);
+    }
+
+    delay(300);
+
+    for (int j = 0; j < 4; j++) {
+      digitalWrite(leds[j], LOW);
+    }
+
+    delay(300);
+  }
+
+  Serial.print("PONTUACAO_FINAL:");
+  Serial.println(level - 1);
+
+  delay(2000);
 }
