@@ -4,7 +4,7 @@
 
 
 const int buttons[4] = {2, 3, 4, 5};
-const int leds[4] = {6, 7, 8, 9};
+const int leds[4] = {6, 7, 10, 11};
 
 int sequence[100];
 int level = 1;
