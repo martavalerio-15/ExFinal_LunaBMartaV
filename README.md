@@ -4,8 +4,8 @@
 
 ![Fotografia principal do protótipo](prototipo_LunaBMartaV.jpeg)
 
-**Dupla:** [Luna Burgos] · [Marta Valério]\
-**Turma:** [TL]\
+**Dupla:** Luna Burgos · Marta Valério\
+**Turma:** TL\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
@@ -18,16 +18,16 @@ O MEMO é um jogo interativo inspirado no clássico Simon, que desafia a memóri
 
 O objetivo é observar uma sequência de luzes apresentada pelo objeto e reproduzi-la através dos botões correspondentes. A cada ronda, a sequência aumenta de dificuldade.
 
-Pretende criar uma experiência simples, intuitiva e divertida, que combina interação física com uma componente digital.]
+Pretende criar uma experiência simples, intuitiva e divertida, que combina interação física com uma componente digital.
 
 ## b) Referências
 
-[1- Simon (jogo eletrónico)
+1- Simon (jogo eletrónico)
 
 - Referência principal para a mecânica de jogo.
-- Utilização de luzes e botões para memorizar e reproduzir sequências.]
+- Utilização de luzes e botões para memorizar e reproduzir sequências.
 
-[2- Jogo da memória (cartas)]
+2- Jogo da memória (cartas)
 
 ![Referência visual](simon_referencia.png)
 
@@ -35,12 +35,12 @@ Pretende criar uma experiência simples, intuitiva e divertida, que combina inte
 
 ### Componentes
 
-| Componente                 |   Quantidade | Função no projeto            | Input / Output |     |
-| -------------------------- | -----------: | ---------------------------- | -------------- | --- |
-| Arduino UNO                |            1 | Microcontrolador (MCU)       | —              |     |
-| LED + resistência 220 Ω    |          [4] | [limita a corrente elétrica] | Output         |     |
-| Breadboard, fios, cabo USB | [1 ; 12 ; 1] | [ligações e alimentação]     | -              |     |
-| Botões                     |          [4] | pressionar                   | input          |     |
+| Componente                 | Quantidade | Função no projeto          | Input / Output |     |
+| -------------------------- | ---------: | -------------------------- | -------------- | --- |
+| Arduino UNO                |          1 | Microcontrolador (MCU)     | —              |     |
+| LED + resistência 220 Ω    |          4 | Limita a corrente elétrica | Output         |     |
+| Breadboard, fios, cabo USB | 1 ; 12 ; 1 | Ligações e alimentação     | -              |     |
+| Botões                     |          4 | Pressionar                 | input          |     |
 
 
 ## d) MCU + Algoritmo
