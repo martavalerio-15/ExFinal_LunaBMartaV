@@ -38,85 +38,45 @@ Pretende criar uma experiência simples, intuitiva e divertida, que combina inte
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
-| [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
-| [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
+| LED + resistência 220 Ω | [4] | [limita a corrente elétrica] | Output |
+| Breadboard, fios, cabo USB | [1 ; 12 ; 1] | [ligações e alimentação] |
+| Botões | [4] | pressionar | input |
 
-### Ligação ao computador (se existir)
-
-[Apagar esta secção se o projeto não usar o computador.]
-
-| Sentido | O que circula pela porta série | Exemplo |
-|---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
-
-- **Sketch p5.js:** [link para o repositório]
-- **GitHub Pages:** [link para a página]
-
-## Esquema do circuito
-
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
-
-![Esquema do circuito](media/esquema.png)
-
-| Pino do Arduino | Ligado a |
-|-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
-| 5V / GND | [alimentação] |
 
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-[Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
-
 ```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
+1. Gera uma sequência aleatória de cores.
+2. Acende os LEDs pela ordem definida.
+3. Aguarda que o utilizador pressione os botões.
+4. Compara as escolhas com a sequência original.
+5. Se estiver correto, aumenta a pontuação e acrescenta uma nova cor à sequência.
+6. Se estiver incorreto, termina a ronda ao acender as 4 luzes.
 ```
-
-### Calibração
-
-[Valores lidos no Serial Monitor e limiares escolhidos.]
-
-| Situação | Valor lido |
-|----------|-----------:|
-| [ex.: luz ambiente] | [ ] |
-| [ex.: sensor tapado] | [ ] |
-| **Limiar escolhido** | **[ ]** |
 
 ### Código
 
-O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está comentado.
+O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO).
 
-## e) Referências técnicas
-
-[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
-
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
 
 ## Registo do protótipo
 
 [Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Protótipo em uso](media/prototipo-01.jpg)
+![Protótipo em uso](media/prototipo1_LunaBMartaV.jpeg)
 
-**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
+**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/https://youtube.com/shorts/PvXEATGgxUY?feature=share`]
 
 ## Processo
 
-[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
+[De início foi complicado desenvolver o projeto. Começamos por usar muitos fios macho macho e os botões eram muito pequenos, mas no produto final conseguimos simplificar e melhorar.]
 
-- **Iteração 1:** [ ]
-- **Iteração 2:** [ ]
 
 ## Uso de IA
 
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+[Para este trabalho foi utilizado o uso de ChatGPT]
 
 ---
 
