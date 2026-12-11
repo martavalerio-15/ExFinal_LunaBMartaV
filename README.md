@@ -1,27 +1,35 @@
-# [Nome do projeto]
+# [MEMO]
 
-> [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+> [Uma frase que descreve o objeto: «Um objeto que reage quando se carrega nos botões respetivos das 4 cores, para que se avançe nos diferentes níveis.»]
 
-![Fotografia principal do protótipo](media/foto-principal.jpg)
+![Fotografia principal do protótipo](media/prototipo_LunaBMartaV.jpeg)
 
-**Dupla:** [Nome 1] · [Nome 2]\
-**Turma:** [TJ / TL / TM]\
+**Dupla:** [Luna Burgos] · [Marta Valério]\
+**Turma:** [TL]\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
 
 ## a) Conceito / Motivação
 
-[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+[MEMO — Jogo de memória interativo
+
+O MEMO é um jogo interativo inspirado no clássico Simon, que desafia a memória, a concentração e a capacidade de reconhecimento de sequências.
+
+O objetivo é observar uma sequência de luzes apresentada pelo objeto e reproduzi-la através dos botões correspondentes. A cada ronda, a sequência aumenta de dificuldade.
+
+Pretende criar uma experiência simples, intuitiva e divertida, que combina interação física com uma componente digital.]
 
 ## b) Referências
 
-[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
+[1- Simon (jogo eletrónico)
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+- Referência principal para a mecânica de jogo.
+- Utilização de luzes e botões para memorizar e reproduzir sequências.]
 
-![Referência visual](media/referencia-01.jpg)
+[2- Jogo da memória (cartas)]
+
+![Referência visual](media/simon_referencia.png)
 
 ## c) Inputs / Outputs
 
