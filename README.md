@@ -1,8 +1,8 @@
 # [MEMO]
 
-> [Uma frase que descreve o objeto: «Um objeto que reage quando se carrega nos botões respetivos das 4 cores, para que se avançe nos diferentes níveis.»]
+> Um objeto que reage quando se carrega nos botões respetivos das 4 cores, para que se avançe nos diferentes níveis.
 
-![Fotografia principal do protótipo](media/prototipo_LunaBMartaV.jpeg)
+![Fotografia principal do protótipo](prototipo_LunaBMartaV.jpeg)
 
 **Dupla:** [Luna Burgos] · [Marta Valério]\
 **Turma:** [TL]\
@@ -29,18 +29,18 @@ Pretende criar uma experiência simples, intuitiva e divertida, que combina inte
 
 [2- Jogo da memória (cartas)]
 
-![Referência visual](media/simon_referencia.png)
+![Referência visual](simon_referencia.png)
 
 ## c) Inputs / Outputs
 
 ### Componentes
 
-| Componente | Quantidade | Função no projeto | Input / Output |
-|------------|-----------:|-------------------|----------------|
-| Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| LED + resistência 220 Ω | [4] | [limita a corrente elétrica] | Output |
-| Breadboard, fios, cabo USB | [1 ; 12 ; 1] | [ligações e alimentação] | - |
-| Botões | [4] | pressionar | input | - |
+| Componente                 |   Quantidade | Função no projeto            | Input / Output |     |
+| -------------------------- | -----------: | ---------------------------- | -------------- | --- |
+| Arduino UNO                |            1 | Microcontrolador (MCU)       | —              |     |
+| LED + resistência 220 Ω    |          [4] | [limita a corrente elétrica] | Output         |     |
+| Breadboard, fios, cabo USB | [1 ; 12 ; 1] | [ligações e alimentação]     | -              |     |
+| Botões                     |          [4] | pressionar                   | input          |     |
 
 
 ## d) MCU + Algoritmo
@@ -61,9 +61,8 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO).
 
 ## Registo do protótipo
 
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Protótipo em uso](media/prototipo1_LunaBMartaV.jpeg)
+![Protótipo em uso](prototipo1_LunaBMartaV.jpeg)
 
 **Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/https://youtube.com/shorts/PvXEATGgxUY?feature=share`]
 
@@ -74,7 +73,7 @@ De início foi complicado desenvolver o projeto. Começamos por usar muitos fios
 
 ## Uso de IA
 
-[Para este trabalho foi utilizado o uso de ChatGPT]
+Para este trabalho foi utilizado o uso de ChatGPT
 
 ---
 
