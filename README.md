@@ -39,22 +39,20 @@ Pretende criar uma experiência simples, intuitiva e divertida, que combina inte
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
 | LED + resistência 220 Ω | [4] | [limita a corrente elétrica] | Output |
-| Breadboard, fios, cabo USB | [1 ; 12 ; 1] | [ligações e alimentação] |
-| Botões | [4] | pressionar | input |
+| Breadboard, fios, cabo USB | [1 ; 12 ; 1] | [ligações e alimentação] | - |
+| Botões | [4] | pressionar | input | - |
 
 
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-```text
 1. Gera uma sequência aleatória de cores.
 2. Acende os LEDs pela ordem definida.
 3. Aguarda que o utilizador pressione os botões.
 4. Compara as escolhas com a sequência original.
 5. Se estiver correto, aumenta a pontuação e acrescenta uma nova cor à sequência.
 6. Se estiver incorreto, termina a ronda ao acender as 4 luzes.
-```
 
 ### Código
 
@@ -71,7 +69,7 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO).
 
 ## Processo
 
-[De início foi complicado desenvolver o projeto. Começamos por usar muitos fios macho macho e os botões eram muito pequenos, mas no produto final conseguimos simplificar e melhorar.]
+De início foi complicado desenvolver o projeto. Começamos por usar muitos fios macho macho e os botões eram muito pequenos, mas no produto final conseguimos simplificar e melhorar.
 
 
 ## Uso de IA
